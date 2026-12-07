@@ -1,37 +1,31 @@
-# Oracade
+# Muhammad Saffan — Oracade
 
-**AI research and products that make health and learning human.**
+Cinematic dark Web3D personal site.
 
-Oracade is the laboratory and parent company behind a family of AI
-products. Our flagship brand is **Fitro** — an AI fitness trainer and
-medical study companion that answers one analogy first, then at full
-clinical depth.
-
-The relationship is the same shape as Anthropic and Claude: Oracade is
-the company, Fitro is the product.
-
-## What's in this repo
-
-| Path | Purpose |
-| --- | --- |
-| `index.html` | The Oracade company landing page (self-contained, brand tokens embedded). |
-
-## Brand palette (fitro design system)
-
-| Token | Value |
-| --- | --- |
-| `--bg` | `#FAF7F2` warm paper |
-| `--ink` | `#16120F` |
-| `--body` | `#4A423B` |
-| `--accent` | `#C0603A` terracotta |
-| `--hairline` | `#E5DDD2` |
-| Display type | Playfair Display |
-| UI type | Manrope |
+## Stack
+Vite · React · TypeScript · Three.js (@react-three/fiber, @react-three/drei) · framer-motion · plain CSS
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8811
+npm install
+npm run dev
 ```
 
-Open http://localhost:8811
+Then open http://localhost:5173
+
+## Build
+
+```bash
+npm run build     # output: dist/
+npm run preview
+```
+
+## Deploy
+Vercel, zero config — framework `vite`, build `npm run build`, output `dist` (already set in `vercel.json`).
+
+## Notes
+- Photo lives at `public/saffan.jpg` and is used for the hero and the Open Graph image.
+- The 3D scene is a lazy-loaded chunk mounted after first paint; pixel ratio capped at 2; particle count drops on mobile.
+- `prefers-reduced-motion` disables the tilt, the particle drift, the camera parallax and all entrance animation.
+- The previous static site is kept in `legacy/`.
